@@ -1,459 +1,500 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-
-  <title>CHAMPION GYM | Fitness & Training</title>
-
-  <meta name="description" content="Welcome to Champion Gym. Explore our fitness facilities, strength training, personal training and membership options. Contact us to learn more.">
-
-  <meta name="robots" content="index, follow">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Champion Gym | Operated by Delta Studio</title>
+  <meta name="description" content="Champion Gym by Delta Studio — Modern strength training, cardio, and certified personal coaching. Transparent memberships and free trial booking via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #e5b832;
-      --black: #090909;
-      --dark: #151515;
-      --gray: #a7a7a7;
-      --white: #ffffff;
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --border: #2a303c;
+      --max-w: 1120px;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
       scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--black);
-      color: var(--white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
     .container {
-      width: 90%;
-      max-width: 1150px;
-      margin: auto;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* Navigation */
+    /* Top Bar / Disclosure */
+    .top-bar {
+      background: #111318;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 8px 0;
+      text-align: center;
+    }
 
+    .top-bar strong {
+      color: var(--text);
+    }
+
+    /* Header */
     header {
-      background: rgba(9,9,9,.96);
-      border-bottom: 1px solid #282828;
       position: sticky;
       top: 0;
       z-index: 100;
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    nav {
-      min-height: 75px;
+    .nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
     }
 
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 1px;
+    .brand {
+      display: flex;
+      flex-direction: column;
     }
 
-    .logo span {
-      color: var(--gold);
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      color: #ddd;
-      font-size: 14px;
-      transition: .3s;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
     }
 
     .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .menu-btn {
-      display: none;
-      font-size: 27px;
-      background: none;
-      border: 0;
-      color: white;
-      cursor: pointer;
-    }
-
-    /* Hero */
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, #080808 15%, rgba(8,8,8,.83) 55%, rgba(8,8,8,.3)),
-        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
-        center/cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 650px;
-      padding: 90px 0;
-    }
-
-    .tag {
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 4px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 75px);
-      line-height: 1.08;
-      font-weight: 900;
-      margin-bottom: 22px;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: #ccc;
-      font-size: 17px;
-      max-width: 540px;
-      margin-bottom: 30px;
+      color: var(--text);
     }
 
     .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: #111;
-      padding: 14px 27px;
-      font-weight: bold;
-      border-radius: 4px;
-      transition: .3s;
-      border: 1px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn:hover {
-      background: transparent;
-      color: var(--gold);
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0b1a10;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
     }
 
     .btn-outline {
       background: transparent;
-      color: white;
-      border-color: #777;
-      margin-left: 10px;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    /* Common sections */
-
-    section {
-      padding: 85px 0;
+    .btn-outline:hover {
+      background: var(--surface-2);
     }
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.12), transparent 40%),
+        linear-gradient(180deg, #0f1115 0%, #13161d 100%);
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-heading small {
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-
-    .section-heading h2 {
-      font-size: 36px;
-      margin-top: 8px;
-    }
-
-    .section-heading p {
-      color: var(--gray);
-      margin-top: 10px;
-    }
-
-    /* About */
-
-    .about-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
       align-items: center;
     }
 
-    .about-image img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      border-radius: 8px;
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
 
-    .about-text h2 {
-      font-size: 36px;
-      margin-bottom: 20px;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 18px;
     }
 
-    .about-text h2 span {
-      color: var(--gold);
+    .hero h1 span {
+      color: var(--accent);
     }
 
-    .about-text p {
-      color: var(--gray);
-      margin-bottom: 20px;
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 28px;
     }
 
-    /* Services */
-
-    .services {
-      background: #111;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .service-grid {
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .info-list span {
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
-    .service-card {
-      background: #1b1b1b;
-      padding: 32px 25px;
-      border: 1px solid #303030;
-      border-radius: 7px;
-      transition: .3s;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
     }
 
-    .service-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
     }
 
-    .service-icon {
-      font-size: 35px;
-      margin-bottom: 15px;
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    .service-card h3 {
-      color: var(--gold);
-      margin-bottom: 12px;
+    /* Pricing */
+    .pricing-section {
+      background: #12151b;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .service-card p {
-      color: var(--gray);
-      font-size: 14px;
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    /* Facilities */
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
 
-    .facility-grid {
+    .price {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .features {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin-bottom: 24px;
     }
 
-    .facility-grid img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    /* Membership */
-
-    .membership {
-      background: #111;
-    }
-
-    .membership-card {
-      max-width: 600px;
-      margin: auto;
-      text-align: center;
-      background: #1c1c1c;
-      border: 1px solid #393939;
-      border-top: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 40px 25px;
-    }
-
-    .membership-card h3 {
-      font-size: 26px;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .membership-card p {
-      color: var(--gray);
-      margin-bottom: 25px;
-    }
-
-    /* Contact */
-
+    /* Contact / Verification Block */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 35px;
+      gap: 28px;
     }
 
-    .contact-info h3 {
-      font-size: 27px;
-      margin-bottom: 20px;
+    .contact-item {
+      margin-bottom: 16px;
     }
 
-    .contact-info p {
-      color: var(--gray);
-      margin-bottom: 15px;
-    }
-
-    .contact-info strong {
-      color: var(--gold);
-    }
-
-    .contact-box {
-      background: #171717;
-      padding: 30px;
-      border-radius: 8px;
-    }
-
-    .contact-box h3 {
-      margin-bottom: 15px;
-    }
-
-    .contact-box p {
-      color: var(--gray);
-      margin-bottom: 20px;
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
     }
 
     /* Footer */
-
     footer {
-      background: #050505;
-      border-top: 1px solid #282828;
-      padding: 35px 0;
-      text-align: center;
+      background: #0b0d11;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 28px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    footer p {
-      color: #888;
-      font-size: 13px;
-      margin-top: 12px;
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
     }
 
     .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 15px;
+      list-style: none;
+      display: grid;
+      gap: 8px;
     }
 
-    .footer-links a {
-      color: #bbb;
-      font-size: 13px;
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
     }
 
+    .footer-links button:hover,
     .footer-links a:hover {
-      color: var(--gold);
+      color: var(--text);
     }
 
-    /* WhatsApp */
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
 
-    .whatsapp {
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
       position: fixed;
-      bottom: 22px;
       right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #0b1a10;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .whatsapp-float:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
       z-index: 200;
-      background: #25d366;
-      color: white;
-      padding: 13px 20px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: bold;
-      box-shadow: 0 4px 20px #0008;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .whatsapp:hover {
-      background: #1da851;
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    /* Mobile */
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 28px;
+    }
 
-    @media(max-width: 768px) {
-      .menu-btn {
-        display: block;
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .modal p,
+    .modal li {
+      color: #d1d5db;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
       }
 
       .nav-links {
         display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: #111;
-        padding: 25px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .hero {
-        min-height: 550px;
-        background-position: center;
-      }
-
-      .hero-content {
-        padding: 70px 0;
-      }
-
-      .btn {
-        margin: 5px 0;
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .service-grid,
-      .facility-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-heading h2 {
-        font-size: 29px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .about-image img {
-        height: 280px;
       }
     }
   </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H4N6V2M"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H4N6V2M"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -473,326 +514,347 @@ gtag('js', new Date());
 gtag('config', 'AW-18640167667');
 </script>
 </head>
-
 <body>
 
-  <!-- Navigation -->
+  <!-- Transparent Operator Disclosure -->
+  <div class="top-bar">
+    <strong>Champion Gym</strong> is proudly owned and operated by <strong>Delta Studio</strong>.
+  </div>
+
+  <!-- Header -->
   <header>
-    <div class="container">
-      <nav>
-        <a href="#" class="logo">CHAMPION <span>GYM</span></a>
-
-        <button class="menu-btn" id="menuBtn"
-          aria-label="Toggle navigation">☰</button>
-
-        <div class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#services">Services</a>
-          <a href="#facilities">Facilities</a>
-          <a href="#membership">Membership</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content">
-        <div class="tag">WELCOME TO CHAMPION GYM</div>
-
-        <h1>
-          BUILD YOUR <span>STRENGTH.</span><br>
-          OWN YOUR JOURNEY.
-        </h1>
-
-        <p>
-          Discover a welcoming fitness environment with
-          strength training, workout equipment and fitness
-          guidance to support your personal goals.
-        </p>
-
-        <a href="#membership" class="btn">Explore Membership</a>
-        <a href="#contact" class="btn btn-outline">Contact Us</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about">
-    <div class="container about-grid">
-
-      <div class="about-image">
-        <img
-          src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900"
-          alt="Gym workout training area">
-      </div>
-
-      <div class="about-text">
-        <div class="tag">ABOUT OUR GYM</div>
-
-        <h2>WELCOME TO <span>CHAMPION GYM</span></h2>
-
-        <p>
-          Champion Gym is a fitness space designed for people
-          who want to make exercise a part of their lifestyle.
-        </p>
-
-        <p>
-          We offer a comfortable workout environment,
-          fitness equipment and training options for different
-          fitness levels.
-        </p>
-
-        <a href="#contact" class="btn">Get in Touch</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="services" id="services">
-    <div class="container">
-
-      <div class="section-heading">
-        <small>WHAT WE OFFER</small>
-        <h2>OUR FITNESS SERVICES</h2>
-        <p>Explore the training options available at our gym.</p>
-      </div>
-
-      <div class="service-grid">
-
-        <div class="service-card">
-          <div class="service-icon">🏋️</div>
-          <h3>Strength Training</h3>
-          <p>
-            Work with strength-training equipment and
-            develop your personal workout routine.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">💪</div>
-          <h3>Personal Training</h3>
-          <p>
-            Ask about individual training guidance
-            based on your fitness goals.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🏃</div>
-          <h3>Cardio Training</h3>
-          <p>
-            Explore cardio workouts as part of
-            your regular exercise routine.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🤸</div>
-          <h3>Functional Fitness</h3>
-          <p>
-            Discover movement-based exercises
-            for your everyday fitness routine.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">⚡</div>
-          <h3>Fitness Guidance</h3>
-          <p>
-            Get information about workout routines
-            and available training options.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🎯</div>
-          <h3>Goal-Based Workouts</h3>
-          <p>
-            Discuss your fitness preferences
-            and choose a suitable training plan.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Facilities -->
-  <section id="facilities">
-    <div class="container">
-
-      <div class="section-heading">
-        <small>OUR SPACE</small>
-        <h2>GYM FACILITIES</h2>
-        <p>Take a look at our fitness environment.</p>
-      </div>
-
-      <div class="facility-grid">
-        <img
-          src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700"
-          alt="Gym strength training">
-
-        <img
-          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700"
-          alt="Gym interior">
-
-        <img
-          src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700"
-          alt="Fitness equipment">
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Membership -->
-  <section class="membership" id="membership">
-    <div class="container">
-
-      <div class="section-heading">
-        <small>JOIN OUR FITNESS COMMUNITY</small>
-        <h2>MEMBERSHIP INFORMATION</h2>
-        <p>Contact our team to learn about available plans.</p>
-      </div>
-
-      <div class="membership-card">
-        <h3>CHAMPION GYM MEMBERSHIP</h3>
-
-        <p>
-          Interested in joining our gym?
-          Contact us for current membership prices,
-          available plans, timings and joining information.
-        </p>
-
-        <a href="https://wa.me/918102293589X?text=Hello%2C%20I%20would%20like%20to%20know%20about%20Champion%20Gym%20membership."
-           class="btn" target="_blank" rel="noopener noreferrer">
-          Enquire on WhatsApp
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="container">
-
-      <div class="section-heading">
-        <small>GET IN TOUCH</small>
-        <h2>CONTACT CHAMPION GYM</h2>
-        <p>We would be happy to answer your questions.</p>
-      </div>
-
-      <div class="contact-grid">
-
-        <div class="contact-info">
-          <h3>Visit or Contact Us</h3>
-
-          <p><strong>Business:</strong> CHAMPION GYM</p>
-
-          <p><strong>Address:</strong>
-            [Add your complete gym address]
-          </p>
-
-          <p><strong>Phone:</strong>
-            [Add your business phone number]
-          </p>
-
-          <p><strong>Opening Hours:</strong>
-            [Add your actual opening hours]
-          </p>
-
-          <p><strong>Email:</strong>
-            [Add your business email]
-          </p>
-        </div>
-
-        <div class="contact-box">
-          <h3>Have a Question?</h3>
-
-          <p>
-            For membership enquiries, gym timings,
-            available facilities or other information,
-            connect with our team directly.
-          </p>
-
-          <a href="https://wa.me/918102293589X?text=Hello%2C%20I%20want%20to%20contact%20Champion%20Gym."
-             class="btn" target="_blank" rel="noopener noreferrer">
-            Chat on WhatsApp
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-
-      <a href="#home" class="logo">
-        CHAMPION <span>GYM</span>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-name">CHAMPION <span>GYM</span></span>
+        <span class="brand-sub">A Delta Studio Facility</span>
       </a>
 
-      <p>
-        Your local fitness destination.
-        Contact us for genuine membership information.
-      </p>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#facilities">Facilities</a>
+        <a href="#plans">Membership Plans</a>
+        <a href="#contact">Location & Hours</a>
+      </nav>
 
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms & Conditions</a>
-      </div>
-
-      <p>
-        © <span id="year"></span> CHAMPION GYM.
-        All Rights Reserved.
-      </p>
-
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp -->
-  <a class="whatsapp"
-     href="https://wa.me/918102293589?text=Hello%20Champion%20I%20Want%20I@"
-     target="_blank"
-     rel="noopener noreferrer"
-     onclick="if (typeof gtag === 'function') {
+      <a class="btn btn-whatsapp" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer"
+      onclick="if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
             'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
             'value': 1.0,
             'currency': 'INR'
         });
     }"
-     aria-label="Contact Champion Gym on WhatsApp">
-    WhatsApp Us
+>
+        WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Operated by Delta Studio</span>
+          <h1>Train With Purpose at <span>Champion Gym</span></h1>
+          <p>
+            Strength training, modern cardio equipment, and guided personal coaching in a clean, supportive environment. Message us on WhatsApp to schedule a facility tour or check current membership availability.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer"
+            onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }"
+>
+              Chat on WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#plans">View Membership Plans</a>
+          </div>
+          <div class="hero-meta">
+            <span>Certified Trainers</span>
+            <span>Transparent Pricing</span>
+            <span>Open 6 Days / Week</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick Business Details">
+          <h3>Quick Information</h3>
+          <p>Reach out directly on WhatsApp or call our front desk during operating hours.</p>
+          <ul class="info-list">
+            <li><span>Operating Entity</span> <strong>Delta Studio</strong></li>
+            <li><span>Brand / Facility</span> <strong>Champion Gym</strong></li>
+            <li><span>Mon – Sat</span> <strong>5:30 AM – 10:00 PM</strong></li>
+            <li><span>Sunday</span> <strong>Closed</strong></li>
+            <li><span>Phone</span> <strong>+91 99999 99999</strong></li>
+          </ul>
+          <a class="btn btn-whatsapp" style="width:100%;" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer"
+            onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }"
+          >
+            Request Membership Details
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities">
+      <div class="container">
+        <div class="section-header">
+          <h2>Training & Facilities</h2>
+          <p>Practical equipment and structured coaching designed for beginners and experienced members alike.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Strength & Free Weights</h3>
+            <p>Full range of dumbbells, barbells, squat racks, and cable machines maintained for safe, progressive training.</p>
+          </article>
+          <article class="card">
+            <h3>Cardio Zone</h3>
+            <p>Treadmills, stationary bikes, and cross-trainers suited for endurance workouts and warm-up routines.</p>
+          </article>
+          <article class="card">
+            <h3>Personal Coaching</h3>
+            <p>One-on-one sessions with certified coaches focusing on proper exercise form, consistency, and individual goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Membership Plans -->
+    <section id="plans" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Transparent Membership Plans</h2>
+          <p>Clear pricing with no hidden charges. Final applicable taxes, if any, are shared before enrollment.</p>
+        </div>
+        <div class="grid-3">
+          <article class="price-card">
+            <div>
+              <h3>Monthly Plan</h3>
+              <div class="price">₹1,500</div>
+              <div class="price-note">Per month · Standard access</div>
+              <ul class="features">
+                <li>✓ Full gym floor access</li>
+                <li>✓ Cardio & strength zone</li>
+                <li>✓ Locker facility</li>
+                <li>✓ Basic orientation session</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">Inquire via WhatsApp</a>
+          </article>
+
+          <article class="price-card featured">
+            <div>
+              <h3>Quarterly Plan</h3>
+              <div class="price">₹4,000</div>
+              <div class="price-note">For 3 months · Best value</div>
+              <ul class="features">
+                <li>✓ Full gym floor access</li>
+                <li>✓ Cardio & strength zone</li>
+                <li>✓ Locker facility</li>
+                <li>✓ General workout plan guidance</li>
+              </ul>
+            </div>
+            <a class="btn btn-whatsapp" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">Inquire via WhatsApp</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3>Personal Training</h3>
+              <div class="price">₹6,000</div>
+              <div class="price-note">Per month · 12 guided sessions</div>
+              <ul class="features">
+                <li>✓ Dedicated certified coach</li>
+                <li>✓ Form & technique coaching</li>
+                <li>✓ Progress tracking check-ins</li>
+                <li>✓ Flexible morning/evening slots</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID " target="_blank" rel="noopener noreferrer" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">Inquire via WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Business Verification Info -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact & Location</h2>
+          <p>Visit us in person or reach out directly via WhatsApp, phone, or email.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <div class="contact-item">
+              <strong>Legal Business Name</strong>
+              <span>Delta Studio (operating Champion Gym)</span>
+            </div>
+            <div class="contact-item">
+              <strong>Physical Address</strong>
+              <span>[Your Street Address, Area, City, State, PIN Code]</span>
+            </div>
+            <div class="contact-item">
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+918102293589">+91 99999 99999</a>
+            </div>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <a href="mailto:info@yourdomain.com">info@yourdomain.com</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+            <h3 style="margin-bottom:10px;">Book a Visit</h3>
+            <p style="margin-bottom:20px;">
+              Have questions about timings, equipment, or membership options? Send us a message on WhatsApp and our front desk team will respond during operating hours.
+            </p>
+            <a class="btn btn-whatsapp" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
+              Start WhatsApp Chat
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="margin-bottom:8px;">CHAMPION <span>GYM</span></div>
+          <p>
+            Champion Gym is a fitness facility owned and operated by <strong>Delta Studio</strong>. Individual fitness results vary depending on personal effort, consistency, and health factors.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="color:var(--text);margin-bottom:10px;">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#plans">Membership Plans</a></li>
+            <li><a href="#contact">Contact & Location</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color:var(--text);margin-bottom:10px;">Policies</h4>
+          <ul class="footer-links">
+            <li><button type="button" onclick="openModal('privacy')">Privacy Policy</button></li>
+            <li><button type="button" onclick="openModal('terms')">Terms & Conditions</button></li>
+            <li><button type="button" onclick="openModal('refund')">Refund Policy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Delta Studio (Champion Gym). All rights reserved.</span>
+        <span>Contact: info@yourdomain.com | +91 99999 99999</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp-float" href="https://wa.me/918102293589?text=Hello%20Champion%20I%20WANT%20ID" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640167667/j_CFCLqHr84dEPPFqbhF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
+    WhatsApp
   </a>
 
+  <!-- Policy Modals -->
+  <div class="modal-backdrop" id="policyModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Policy</h3>
+        <button type="button" class="modal-close" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+    const policies = {
+      privacy: {
+        title: "Privacy Policy",
+        body: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <p>Delta Studio, operating Champion Gym, respects your privacy. When you contact us via WhatsApp, phone, or email, we only collect the information you voluntarily provide (such as your name, phone number, and inquiry details).</p>
+          <p>We use this information solely to respond to your inquiries, schedule facility visits, and manage memberships. We do not sell, rent, or trade your personal information to third parties.</p>
+          <p>To request deletion of your contact details, email us at <strong>info@yourdomain.com</strong>.</p>
+        `
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <p>All memberships and services at Champion Gym are operated by Delta Studio. Members are expected to follow gym safety guidelines, respect equipment, and maintain appropriate conduct inside the facility.</p>
+          <p>Before beginning any new exercise program, members with pre-existing health conditions are advised to consult a qualified physician.</p>
+        `
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        body: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <p>Membership fees paid to Champion Gym (Delta Studio) are clearly disclosed prior to enrollment. Requests for cancellation, freezes, or refunds are handled in accordance with the signed membership agreement at our front desk.</p>
+          <p>For billing or membership assistance, contact us at <strong>+91 99999 99999</strong> or <strong>info@yourdomain.com</strong>.</p>
+        `
+      }
+    };
 
-    menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-    });
+    function openModal(type) {
+      const data = policies[type];
+      if (!data) return;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalBody").innerHTML = data.body;
+      document.getElementById("policyModal").classList.add("open");
+    }
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-      });
-    });
+    function closeModal() {
+      document.getElementById("policyModal").classList.remove("open");
+    }
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "policyModal") {
+        closeModal();
+      }
+    }
   </script>
-
 </body>
 </html>
